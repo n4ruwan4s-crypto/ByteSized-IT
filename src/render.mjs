@@ -5,8 +5,8 @@ const reg=(p,w,n)=>GlobalFonts.registerFromPath(`node_modules/@fontsource/${p}/f
 reg('inter','latin','IN'); reg('noto-sans-sinhala','sinhala','SI');
 const args=process.argv.slice(2), silent=args.includes('--silent');
 if(!fs.existsSync(args[0])){console.error(`No script file ${args[0]}. Scripts available: ${fs.readdirSync('content').join(', ')}`);process.exit(1)}
-const S=JSON.parse(fs.readFileSync(args[0])); const voice=process.env.VOICE||(process.env.GEMINI_API_KEY?'Kore':'si-LK-ThiliniNeural');
-const edge=voice.startsWith('si-LK');
+const S=JSON.parse(fs.readFileSync(args[0])); let voice=process.env.VOICE||(process.env.GEMINI_API_KEY?'Kore':'si-LK-ThiliniNeural');
+let edge=voice.startsWith('si-LK');
 const W=1080,H=1920,FPS=30,SR=44100,out='out'; fs.mkdirSync(out+'/tmp',{recursive:true});
 const NAVY='#101827',BLUE='#2563EB',YEL='#FACC15',WHITE='#fff',GREY='#F1F5F9',GREEN='#1D7A45';
 
@@ -24,8 +24,8 @@ async function gemini(say,file){
         if(b.subarray(0,4).toString()==='RIFF')return decode(file);
         const raw=execFileSync('ffmpeg',['-v','error','-f','s16le','-ar','24000','-ac','1','-i',file,'-f','wav','-'],{maxBuffer:1<<28});fs.writeFileSync(file,raw);return decode(file)}}
     const msg=r.ok?'no audio returned':`${r.status} ${(await r.text()).slice(0,300)}`;
-    if(n==6||[400,401,403,404].includes(r.status))throw new Error('Gemini voice failed: '+msg);
-    console.log('Gemini retry',n,msg);await sleep(35000);
+    if(n==(r.status===429?2:4)||[400,401,403,404].includes(r.status))throw new Error(msg);
+    console.log('Gemini retry',n,msg);await sleep(45000);
   }
 }
 // cut the silence before and after the speech, and note where the pauses are
@@ -39,6 +39,28 @@ function analyse(pcm){
 }
 const SPELL={'ByteSized IT':'බයිට් සයිස්ඩ් අයිටී','IT Tips':'අයිටී ටිප්ස්',Subscribe:'සබ්ස්ක්‍රයිබ්',Excel:'එක්සෙල්',Windows:'වින්ඩෝස්',Shortcuts:'ෂෝට්කට්ස්',Email:'ඊමේල්',Gmail:'ජීමේල්',Word:'වර්ඩ්',Ctrl:'කන්ට්‍රෝල්',Shift:'ෂිෆ්ට්',Settings:'සෙටින්ග්ස්',Signature:'සිග්නේචර්',click:'ක්ලික්',select:'සිලෙක්ට්',open:'ඕපන්',save:'සේව්',file:'ෆයිල්',File:'ෆයිල්',Slide:'ස්ලයිඩ්',slide:'ස්ලයිඩ්',Screenshot:'ස්ක්‍රීන්ෂොට්',paste:'පේස්ට්',Paste:'පේස්ට්',Copy:'කොපි'};
 const spell=t=>Object.entries(SPELL).reduce((a,[k,v])=>a.replace(new RegExp(`\\b${k}\\b`,'g'),v),t);
+// cut one long recording back into scenes at its longest pauses, near where each scene should end
+function split(all){
+  const {pcm,pauses}=analyse(all), len=pcm.length/SR, n=S.scenes.length;
+  const size=S.scenes.map(s=>s.text.length), tot=size.reduce((a,b)=>a+b,0);
+  let paths=[{score:0,cuts:[],k:-1}], sum=0;
+  for(let b=0;b<n-1;b++){
+    sum+=size[b]; const exp=len*sum/tot, next=[];
+    pauses.forEach((p,k)=>{const at=p.end-p.len/2; let best;
+      for(const q of paths) if(q.k<k&&at-(q.cuts.at(-1)||0)>1.2){const score=q.score+p.len*3-Math.abs(at-exp)*.3; if(!best||score>best.score)best={score,cuts:[...q.cuts,at],k}}
+      if(best)next.push(best)});
+    paths=next;
+  }
+  const best=paths.sort((a,b)=>b.score-a.score)[0]; if(!best)throw new Error('could not find the pauses between scenes');
+  const edges=[0,...best.cuts,len];
+  return size.map((c,i)=>{const d=edges[i+1]-edges[i], exp=len*c/tot; if(d<exp*.4||d>exp*2.2)throw new Error('scene pauses did not match the script');
+    return pcm.slice(Math.floor(edges[i]*SR),Math.floor(edges[i+1]*SR))});
+}
+let parts;
+if(!silent&&!edge){
+  try{parts=split(await gemini(S.scenes.map(s=>s.text.replaceAll('Ctrl','Control')).join(' <long pause> '),`${out}/tmp/all.wav`))}
+  catch(e){console.log('::warning::Gemini voice not used, switched to the free Thilini voice. Reason: '+e.message.replace(/\s+/g,' ').slice(0,200));voice='si-LK-ThiliniNeural';edge=true}
+}
 let T=0;
 for(const [i,s] of S.scenes.entries()){
   let pauses=[];
@@ -47,7 +69,7 @@ for(const [i,s] of S.scenes.entries()){
       const f=`${out}/tmp/v${i}.mp3`, say=s.say||spell(s.text);
       for(let n=1;;n++){try{execFileSync('edge-tts',['--voice',voice,'--rate=+4%','--text',say,'--write-media',f],{timeout:60000});break}catch(e){if(n==3)throw e}}
       s.pcm=decode(f);
-    } else s.pcm=await gemini(s.text.replaceAll('Ctrl','Control'),`${out}/tmp/v${i}.wav`);
+    } else s.pcm=parts[i];
     ({pcm:s.pcm,pauses}=analyse(s.pcm)); s.speak=s.pcm.length/SR; s.dur=Math.max(3.5,s.speak+.35);
   } else { s.dur=s.sec; s.speak=s.sec-.8; }
   s.at=T; T+=s.dur;
@@ -160,7 +182,7 @@ function tipScene(s,t){
 }
 function scene(s,t){
   if(s.type==='hook'&&s.title){
-    pop(540,620,seg(t,.05,.6),()=>{x.rotate(Math.sin(t*2)*.05);envelope(1.4)});
+    pop(540,620,seg(t,.05,.6),()=>{x.rotate(Math.sin(t*2)*.05);if(/Gmail|Email|CC/i.test(S.title))envelope(1.4);else{box(-170,-170,340,340,70,BLUE);for(let i=-1;i<2;i++){box(i*90-12,-222,24,52,8,GREY);box(i*90-12,170,24,52,8,GREY);box(-222,i*90-12,52,24,8,GREY);box(170,i*90-12,52,24,8,GREY)}box(-85,-85,170,170,28,YEL);text('IT',0,6,96,NAVY)}});
     pop(540,940,seg(t,.4,.9),()=>{text(s.title,0,0,150,YEL,'center',980);text(s.sub,0,160,80,WHITE,'center',980)});
   } else if(s.type==='tip'){tipScene(s,t);
     pop(540,222,seg(t,.2,.6),()=>{box(-430,-48,860,96,48,YEL);text(s.badge,0,4,50,NAVY,'center',800)});
@@ -197,13 +219,21 @@ function draw(time){
 
 /* ---------- thumbnail 1280x720 ---------- */
 function thumb(){
-  const c=createCanvas(1280,720), g=c.getContext('2d');
-  const gr=g.createLinearGradient(0,0,1280,720);gr.addColorStop(0,'#14532d');gr.addColorStop(1,BLUE);g.fillStyle=gr;g.fillRect(0,0,1280,720);
-  const t=(s,X,Y,n,col)=>{g.font=`${n}px IN, SI`;while(g.measureText(s).width>1160){n-=2;g.font=`${n}px IN, SI`}g.textBaseline='middle';g.textAlign='center';g.lineWidth=n*.14;g.strokeStyle=NAVY;g.lineJoin='round';g.strokeText(s,X,Y);g.fillStyle=col;g.fillText(s,X,Y)};
-  t(S.thumb[0],640,140,104,WHITE);t(S.thumb[1],640,285,76,YEL);
-  (S.thumbBoxes||[['Ctrl',360,300],['+',600,80],[S.scenes[1].key||'C',810,210]]).forEach(([l,X,w])=>{if(l!=='+'&&l!=='vs'){g.fillStyle='#64748b';g.beginPath();g.roundRect(X-w/2,425,w,200,34);g.fill();g.fillStyle=WHITE;g.beginPath();g.roundRect(X-w/2,405,w,190,34);g.fill()}g.fillStyle=l==='+'||l==='vs'?WHITE:NAVY;g.font='100px IN';g.textAlign='center';g.textBaseline='middle';g.fillText(l,X,505)});
-  t('ByteSized IT',1100,670,40,WHITE);
-  fs.writeFileSync(`${out}/${S.id}-thumbnail.png`,c.toBuffer('image/png'));
+  const c=createCanvas(1080,1920), g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,'#14532d');gr.addColorStop(.55,NAVY);gr.addColorStop(1,BLUE);g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  const wrap=(str,size,col,mid)=>{let lines;for(;;size-=4){g.font=`${size}px IN, SI`;lines=[];let cur='';
+      for(const w of str.split(' ')){const next=cur?cur+' '+w:w;if(cur&&g.measureText(next).width>940){lines.push(cur);cur=w}else cur=next}lines.push(cur);
+      if(lines.length<=3&&lines.every(l=>g.measureText(l).width<=960))break}
+    lines.forEach((l,i)=>{const y=mid+(i-(lines.length-1)/2)*size*1.3;g.lineWidth=size*.16;g.strokeStyle=NAVY;g.strokeText(l,540,y);g.fillStyle=col;g.fillText(l,540,y)})};
+  wrap(S.thumb[0],170,WHITE,470);wrap(S.thumb[1],100,YEL,930);
+  g.save();g.translate(540,1270);g.scale(1.05,1.05);g.translate(-600,-505);
+  (S.thumbBoxes||[['Ctrl',360,300],['+',600,80],[S.scenes[1].key||'C',810,210]]).forEach(([l,X,w])=>{const plain=l==='+'||l==='vs'||l==='to';
+    if(!plain){g.fillStyle='#64748b';g.beginPath();g.roundRect(X-w/2,425,w,200,34);g.fill();g.fillStyle=WHITE;g.beginPath();g.roundRect(X-w/2,405,w,190,34);g.fill()}
+    g.fillStyle=plain?WHITE:NAVY;let n=100;do{g.font=`${n}px IN`;n-=4}while(g.measureText(l).width>w-30&&!plain);g.fillText(l,X,505)});
+  g.restore();
+  g.fillStyle=YEL;g.beginPath();g.roundRect(290,1610,500,110,55);g.fill();g.fillStyle=NAVY;g.font='56px IN';g.fillText('ByteSized IT',540,1668);
+  fs.writeFileSync(`${out}/${S.id}-thumbnail.jpg`,c.toBuffer('image/jpeg',92));
 }
 
 /* ---------- soundtrack (all generated, no copyright) ---------- */
@@ -229,6 +259,7 @@ thumb();
 fs.writeFileSync(`${out}/${S.id}-youtube.txt`,`TITLE\n${S.title}\n\nDESCRIPTION\n${S.description}\n`);
 if(fr){for(const v of fr.split('=')[1].split(',')){draw(+v);fs.writeFileSync(`${out}/tmp/f${v}.png`,cv.toBuffer('image/png'))}process.exit()}
 audio();
+if(!silent)fs.appendFileSync(`${out}/${S.id}-youtube.txt`,`\nVOICE USED (do not copy to YouTube): ${voice}\n`);
 const name=`${out}/${S.id}${silent?'-preview':''}.mp4`;
 const ff=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',String(FPS),'-i','-','-f','f32le','-ar',String(SR),'-ac','1','-i',`${out}/tmp/mix.f32`,'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k',...(silent?[]:['-af','loudnorm=I=-14:TP=-1.5','-ar','48000']),'-movflags','+faststart','-shortest',name],{stdio:['pipe','inherit','inherit']});
 for(let f=0;f<Math.floor(T*FPS);f++){draw(f/FPS);const d=x.getImageData(0,0,W,H).data;if(!ff.stdin.write(Buffer.from(d.buffer)))await new Promise(r=>ff.stdin.once('drain',r))}
