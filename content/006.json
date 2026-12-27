@@ -1,0 +1,135 @@
+{
+ "id": "006",
+ "title": "Slides ලස්සනට හදන්න PowerPoint Tricks 5ක්! 🎯",
+ "thumb": [
+  "5 TRICKS",
+  "PowerPoint වලට"
+ ],
+ "thumbBoxes": [
+  [
+   "Ctrl",
+   330,
+   300
+  ],
+  [
+   "+",
+   600,
+   80
+  ],
+  [
+   "M",
+   860,
+   260
+  ]
+ ],
+ "description": "Slides ලස්සනට හදන්න PowerPoint Tricks 5ක්! 🎯\n\n✅ Ctrl+M - New Slide\n✅ Ctrl+D - Duplicate\n✅ F5 - Start Show\n✅ Shift+F5 - Current Slide\n✅ B - Black Screen\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #PowerPointTips #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "5 TRICKS",
+   "sub": "PowerPoint වලට",
+   "text": "Presentation හදනවා නම් මේ Tricks පහ බලන්න!"
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "New Slide",
+   "head": "PowerPoint",
+   "lines": [
+    "අලුත් slide එකක්"
+   ],
+   "text": "එක, Ctrl සහ M ඔබලා අලුත් slide එකක් ගන්න.",
+   "keys": [
+    "Ctrl",
+    "M"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Duplicate",
+   "head": "PowerPoint",
+   "lines": [
+    "Select කළ දේ copy වෙනවා"
+   ],
+   "text": "දෙක, Ctrl සහ D ඔබලා තෝරාගත් දේ Duplicate කරන්න.",
+   "keys": [
+    "Ctrl",
+    "D"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Start Show",
+   "head": "PowerPoint",
+   "lines": [
+    "මුල slide එකෙන්"
+   ],
+   "text": "තුන, F5 ඔබලා Slide Show එක මුල ඉඳන් පටන් ගන්න.",
+   "keys": [
+    "F5"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Current Slide",
+   "head": "PowerPoint",
+   "lines": [
+    "ඉන්න slide එකෙන්"
+   ],
+   "text": "හතර, Shift සහ F5 ඔබලා දැන් ඉන්න slide එකෙන් පටන් ගන්න.",
+   "keys": [
+    "Shift",
+    "F5"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Black Screen",
+   "head": "Slide Show",
+   "lines": [
+    "ආයෙත් B ඔබන්න"
+   ],
+   "text": "පහ, Slide Show එක අතරේ B ඔබලා screen එක කළු කරන්න.",
+   "keys": [
+    "B"
+   ]
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "Ctrl+M",
+     "New Slide"
+    ],
+    [
+     "Ctrl+D",
+     "Duplicate"
+    ],
+    [
+     "F5",
+     "Start Show"
+    ],
+    [
+     "Shift+F5",
+     "Current Slide"
+    ],
+    [
+     "B",
+     "Black Screen"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}

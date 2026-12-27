@@ -1,0 +1,122 @@
+{
+ "id": "009",
+ "title": "ඔයා නොදන්න Gmail Features 5ක්! 📬",
+ "thumb": [
+  "5 FEATURES",
+  "Gmail වල"
+ ],
+ "thumbBoxes": [
+  [
+   "Gmail",
+   330,
+   320
+  ],
+  [
+   "vs",
+   600,
+   100
+  ],
+  [
+   "Tips",
+   870,
+   320
+  ]
+ ],
+ "description": "ඔයා නොදන්න Gmail Features 5ක්! 📬\n\n✅ 1 - Undo Send\n✅ 2 - Schedule\n✅ 3 - Snooze\n✅ 4 - Confidential\n✅ 5 - has:attachment\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #Gmail #EmailTips #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "5 FEATURES",
+   "sub": "Gmail වල",
+   "text": "Gmail වල මේ Features පහ ඔයා දන්නවද?"
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Undo Send",
+   "head": "Gmail Settings",
+   "lines": [
+    "General",
+    "Undo Send",
+    "30 seconds"
+   ],
+   "text": "එක, Undo Send කාලය තත්පර තිහ දක්වා වැඩි කරන්න පුළුවන්."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Schedule Send",
+   "head": "Compose",
+   "lines": [
+    "Send ළඟ arrow එක",
+    "Schedule send"
+   ],
+   "text": "දෙක, Schedule send වලින් Email එක පස්සේ වෙලාවකට යවන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Snooze",
+   "head": "Inbox",
+   "lines": [
+    "Clock icon",
+    "වෙලාවක් තෝරන්න"
+   ],
+   "text": "තුන, Snooze කරලා Email එක පස්සේ ආයෙත් මතු කරගන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Confidential Mode",
+   "head": "Compose",
+   "lines": [
+    "Lock-clock icon",
+    "Expiry date"
+   ],
+   "text": "හතර, Confidential mode වලින් Email එකට expiry date එකක් දාන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Search",
+   "head": "Gmail Search",
+   "lines": [
+    "has:attachment"
+   ],
+   "text": "පහ, has attachment කියලා search කරලා attachments තියෙන Email හොයන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "1",
+     "Undo Send"
+    ],
+    [
+     "2",
+     "Schedule"
+    ],
+    [
+     "3",
+     "Snooze"
+    ],
+    [
+     "4",
+     "Confidential"
+    ],
+    [
+     "5",
+     "has:attachment"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}

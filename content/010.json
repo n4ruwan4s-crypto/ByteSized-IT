@@ -1,0 +1,104 @@
+{
+ "id": "010",
+ "title": "Office වැඩ වලට Free AI Tools 3ක්! 🤖",
+ "thumb": [
+  "3 AI TOOLS",
+  "Office වැඩ වලට"
+ ],
+ "thumbBoxes": [
+  [
+   "AI",
+   330,
+   320
+  ],
+  [
+   "vs",
+   600,
+   100
+  ],
+  [
+   "Work",
+   870,
+   320
+  ]
+ ],
+ "description": "Office වැඩ වලට Free AI Tools 3ක්! 🤖\n\n✅ 1 - ChatGPT\n✅ 2 - Gemini\n✅ 3 - Copilot\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #AITools #Productivity #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "3 AI TOOLS",
+   "sub": "Office වැඩ වලට",
+   "text": "Office වැඩ ඉක්මන් කරන free AI tools තුනක් මෙන්න!"
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "ChatGPT",
+   "head": "ChatGPT",
+   "lines": [
+    "Email draft",
+    "අදහස් ලබාගන්න"
+   ],
+   "text": "එක, ChatGPT වලින් Email draft කරන්න සහ අදහස් ගන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Gemini",
+   "head": "Google Gemini",
+   "lines": [
+    "Summarise",
+    "පැහැදිලි කිරීම්"
+   ],
+   "text": "දෙක, Google Gemini වලින් දිග text එකක් summarise කරගන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Copilot",
+   "head": "Microsoft Copilot",
+   "lines": [
+    "Writing",
+    "Images"
+   ],
+   "text": "තුන, Microsoft Copilot වලින් ලිවීම් සහ images හදාගන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "පරිස්සම් වෙන්න!",
+   "head": "Safety",
+   "lines": [
+    "Passwords දාන්න එපා",
+    "Company රහස් දාන්න එපා",
+    "උත්තර check කරන්න"
+   ],
+   "text": "Free versions වල සීමා තියෙනවා. රහස් data දාන්න එපා, උත්තර check කරන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "1",
+     "ChatGPT"
+    ],
+    [
+     "2",
+     "Gemini"
+    ],
+    [
+     "3",
+     "Copilot"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "id": "004",
+ "title": "Gmail එකට Professional Signature එකක් හදන විදිහ ✍️",
+ "thumb": [
+  "SIGNATURE",
+  "Professional Email එකකට"
+ ],
+ "thumbBoxes": [
+  [
+   "Gmail",
+   330,
+   320
+  ],
+  [
+   "vs",
+   600,
+   100
+  ],
+  [
+   "Sign",
+   870,
+   320
+  ]
+ ],
+ "description": "Gmail එකට Professional Signature එකක් හදන විදිහ ✍️\n\n✅ 1 - See all settings\n✅ 2 - Create new\n✅ 3 - නම සහ විස්තර\n✅ 4 - Save Changes\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #Gmail #EmailTips #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "SIGNATURE",
+   "sub": "Professional Email එකකට",
+   "text": "ඔබේ Email එක යටට ලස්සන Signature එකක් දාගමු!"
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "පියවර 1",
+   "head": "Gmail",
+   "lines": [
+    "Settings (gear icon)",
+    "See all settings"
+   ],
+   "text": "මුලින්ම Gmail වල Settings ගිහින් See all settings click කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "පියවර 2",
+   "head": "Settings",
+   "lines": [
+    "General",
+    "Signature",
+    "Create new"
+   ],
+   "text": "General tab එකේ පහළට ගිහින් Signature යටතේ Create new click කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "පියවර 3",
+   "head": "Signature",
+   "lines": [
+    "ඔබේ නම",
+    "තනතුර සහ ආයතනය",
+    "Phone number"
+   ],
+   "text": "නම, තනතුර, ආයතනය සහ Phone number එක type කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "පියවර 4",
+   "head": "Settings",
+   "lines": [
+    "Scroll down",
+    "Save Changes"
+   ],
+   "text": "අන්තිමට පහළට ගිහින් Save Changes click කරන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "1",
+     "See all settings"
+    ],
+    [
+     "2",
+     "Create new"
+    ],
+    [
+     "3",
+     "නම සහ විස්තර"
+    ],
+    [
+     "4",
+     "Save Changes"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}

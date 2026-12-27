@@ -1,0 +1,138 @@
+{
+ "id": "003",
+ "title": "Computer එකේ වැඩ ඉක්මන් කරන Windows Shortcuts 5ක්! 💻",
+ "thumb": [
+  "5 SHORTCUTS",
+  "Windows වල වේගවත් ක්‍රම"
+ ],
+ "thumbBoxes": [
+  [
+   "Win",
+   330,
+   300
+  ],
+  [
+   "+",
+   600,
+   80
+  ],
+  [
+   "E",
+   860,
+   260
+  ]
+ ],
+ "description": "Computer එකේ වැඩ ඉක්මන් කරන Windows Shortcuts 5ක්! 💻\n\n✅ Win+E - File Explorer\n✅ Win+D - Desktop\n✅ Win+L - Lock\n✅ Win+Shift+S - Screenshot\n✅ Alt+Tab - Switch Apps\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #WindowsTips #Shortcuts #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "5 SHORTCUTS",
+   "sub": "Windows වල වේගවත් ක්‍රම",
+   "text": "Windows පාවිච්චි කරනවා නම් මේ Shortcuts පහ දැනගන්න!"
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "File Explorer",
+   "head": "Windows",
+   "lines": [
+    "Folders ඉක්මනින් open කරන්න"
+   ],
+   "text": "එක, Windows සහ E ඔබලා File Explorer open කරන්න.",
+   "keys": [
+    "Win",
+    "E"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Desktop",
+   "head": "Windows",
+   "lines": [
+    "හැම window එකක්ම minimize වෙනවා"
+   ],
+   "text": "දෙක, Windows සහ D ඔබලා කෙලින්ම Desktop එකට යන්න.",
+   "keys": [
+    "Win",
+    "D"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Lock",
+   "head": "Windows",
+   "lines": [
+    "Desk එකෙන් නැගිටිද්දී lock කරන්න"
+   ],
+   "text": "තුන, Windows සහ L ඔබලා Computer එක Lock කරන්න.",
+   "keys": [
+    "Win",
+    "L"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Screenshot",
+   "head": "Windows",
+   "lines": [
+    "ඕන කොටස විතරක් තෝරන්න"
+   ],
+   "text": "හතර, Windows, Shift සහ S ඔබලා Screenshot එකක් ගන්න.",
+   "keys": [
+    "Win",
+    "Shift",
+    "S"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Switch Apps",
+   "head": "Windows",
+   "lines": [
+    "Open apps අතර මාරු වෙන්න"
+   ],
+   "text": "පහ, Alt සහ Tab ඔබලා එක app එකකින් තව එකකට යන්න.",
+   "keys": [
+    "Alt",
+    "Tab"
+   ]
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "Win+E",
+     "File Explorer"
+    ],
+    [
+     "Win+D",
+     "Desktop"
+    ],
+    [
+     "Win+L",
+     "Lock"
+    ],
+    [
+     "Win+Shift+S",
+     "Screenshot"
+    ],
+    [
+     "Alt+Tab",
+     "Switch Apps"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}

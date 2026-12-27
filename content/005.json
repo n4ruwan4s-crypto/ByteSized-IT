@@ -1,0 +1,105 @@
+{
+ "id": "005",
+ "title": "Excel වල Duplicate Data තත්පර කිහිපයකින් අයින් කරන්න! 🧹",
+ "thumb": [
+  "DUPLICATES",
+  "Excel වලින් අයින් කරමු"
+ ],
+ "thumbBoxes": [
+  [
+   "Data",
+   330,
+   320
+  ],
+  [
+   "vs",
+   600,
+   100
+  ],
+  [
+   "Clean",
+   870,
+   320
+  ]
+ ],
+ "description": "Excel වල Duplicate Data තත්පර කිහිපයකින් අයින් කරන්න! 🧹\n\n✅ 1 - Copy එකක්\n✅ 2 - Data select\n✅ 3 - Remove Duplicates\n✅ 4 - OK\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #ExcelTips #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "DUPLICATES",
+   "sub": "Excel වලින් අයින් කරමු",
+   "text": "Excel sheet එකේ එකම data දෙපාරක් තියෙනවද?"
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "මුලින්ම",
+   "head": "Excel",
+   "lines": [
+    "File එකේ copy එකක් save කරන්න"
+   ],
+   "text": "වැඩේ පටන් ගන්න කලින් File එකේ copy එකක් තියාගන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "පියවර 1",
+   "head": "Excel",
+   "lines": [
+    "Data range එක select කරන්න"
+   ],
+   "text": "දැන් ඔබේ data තියෙන කොටස select කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "පියවර 2",
+   "head": "Excel",
+   "lines": [
+    "Data tab",
+    "Remove Duplicates"
+   ],
+   "text": "Data tab එකට ගිහින් Remove Duplicates click කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "පියවර 3",
+   "head": "Remove Duplicates",
+   "lines": [
+    "Columns තෝරන්න",
+    "OK"
+   ],
+   "text": "බලන්න ඕන columns තෝරලා OK click කරන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "1",
+     "Copy එකක්"
+    ],
+    [
+     "2",
+     "Data select"
+    ],
+    [
+     "3",
+     "Remove Duplicates"
+    ],
+    [
+     "4",
+     "OK"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "id": "007",
+ "title": "Ctrl + Shift + V කරන්නේ මොකක්ද? 🤔",
+ "thumb": [
+  "Ctrl+Shift+V",
+  "කරන්නේ මොකක්ද?"
+ ],
+ "thumbBoxes": [
+  [
+   "Shift",
+   330,
+   300
+  ],
+  [
+   "+",
+   600,
+   80
+  ],
+  [
+   "V",
+   860,
+   260
+  ]
+ ],
+ "description": "Ctrl + Shift + V කරන්නේ මොකක්ද? 🤔\n\n✅ Ctrl+V - Format එක්ක\n✅ Ctrl+Shift+V - Text විතරක්\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #Shortcuts #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "Ctrl+Shift+V",
+   "sub": "කරන්නේ මොකක්ද?",
+   "text": "Copy කරලා Paste කරද්දී format එක අවුල් වෙනවද?"
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "ප්‍රශ්නය",
+   "head": "Ctrl + V",
+   "lines": [
+    "Font, colour, size",
+    "ඔක්කොම එනවා"
+   ],
+   "text": "Ctrl V ගැහුවම font එක සහ colour එකත් එක්කම එනවා.",
+   "keys": [
+    "Ctrl",
+    "V"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "විසඳුම",
+   "head": "Chrome / Google Docs",
+   "lines": [
+    "Text විතරක් paste වෙනවා"
+   ],
+   "text": "Ctrl, Shift සහ V ගැහුවම බොහෝ apps වල text විතරක් paste වෙනවා.",
+   "keys": [
+    "Ctrl",
+    "Shift",
+    "V"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Excel",
+   "head": "Microsoft 365",
+   "lines": [
+    "Values විතරක් paste"
+   ],
+   "text": "අලුත් Excel වල මේකෙන් values විතරක් paste කරන්න පුළුවන්.",
+   "keys": [
+    "Ctrl",
+    "Shift",
+    "V"
+   ]
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "සැලකිලිමත් වෙන්න",
+   "head": "Note",
+   "lines": [
+    "App සහ version අනුව වෙනස් විය හැකියි"
+   ],
+   "text": "හැබැයි app එක සහ version එක අනුව මේක වෙනස් වෙන්න පුළුවන්."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "Ctrl+V",
+     "Format එක්ක"
+    ],
+    [
+     "Ctrl+Shift+V",
+     "Text විතරක්"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}
