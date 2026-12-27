@@ -1,16 +1,69 @@
 {
- "id":"001",
- "title":"Excel වල වැඩ ඉක්මනින් කරගන්න මේ Shortcuts 5 දැනගන්න! 🤯",
- "thumb":["EXCEL SHORTCUTS 5ක්!","වැඩ ඉක්මනින් කරගන්න!"],
- "description":"Excel පාවිච්චි කරන හැමෝටම වැදගත් Shortcuts 5ක්! 💻\n\nමේ වීඩියෝවෙන් ඔබට ඉගෙනගන්න පුළුවන්:\n✅ Ctrl + C - Copy\n✅ Ctrl + V - Paste\n✅ Ctrl + Z - Undo\n✅ Ctrl + S - Save\n✅ Ctrl + F - Find\n\nමේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #ExcelTips #SinhalaTutorials #ExcelShortcuts #ITTips #Productivity #Shorts",
- "scenes":[
-  {"type":"hook","sec":6,"text":"Excel පාවිච්චි කරනවා නම් මේ Shortcuts පහ දැනගෙන ඉන්නම ඕනේ!"},
-  {"type":"copy","sec":9,"key":"C","label":"COPY","text":"පළවෙනි එක, Ctrl සහ C. තෝරාගත් දත්ත ඉක්මනින් Copy කරගන්න පුළුවන්."},
-  {"type":"paste","sec":8,"key":"V","label":"PASTE","text":"දෙවෙනි එක, Ctrl සහ V. Copy කරගත් දත්ත වෙනත් තැනකට Paste කරන්න."},
-  {"type":"undo","sec":8,"key":"Z","label":"UNDO","text":"වැරදි දෙයක් වුණාද? Ctrl සහ Z ඔබලා කලින් තත්ත්වයට යන්න."},
-  {"type":"save","sec":8,"key":"S","label":"SAVE","text":"වැඩ අමතක වෙන්න කලින් Save කරගන්න. ඒකට Ctrl සහ S පාවිච්චි කරන්න."},
-  {"type":"find","sec":9,"key":"F","label":"FIND","text":"ලොකු Excel file එකක යමක් හොයනවාද? Ctrl සහ F ඔබලා අවශ්‍ය වචනය Search කරන්න."},
-  {"type":"recap","sec":7,"text":"මේ Shortcuts පහ මතක තියාගන්න. ඔබේ වැඩ ගොඩක් පහසු වේවි!"},
-  {"type":"cta","sec":5,"text":"මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"}
+ "id": "001",
+ "title": "Excel වල වැඩ ඉක්මනින් කරගන්න මේ Shortcuts 5 දැනගන්න! 🤯",
+ "thumb": [
+  "EXCEL SHORTCUTS 5ක්!",
+  "වැඩ ඉක්මනින් කරගන්න!"
+ ],
+ "description": "Excel පාවිච්චි කරන හැමෝටම වැදගත් Shortcuts 5ක්! 💻\n\nමේ වීඩියෝවෙන් ඔබට ඉගෙනගන්න පුළුවන්:\n✅ Ctrl + C - Copy\n✅ Ctrl + V - Paste\n✅ Ctrl + Z - Undo\n✅ Ctrl + S - Save\n✅ Ctrl + F - Find\n\nමේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #ExcelTips #SinhalaTutorials #ExcelShortcuts #ITTips #Productivity #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 6,
+   "text": "Excel පාවිච්චි කරනවා නම් මේ Shortcuts පහ දැනගෙන ඉන්නම ඕනේ!",
+   "say": "එක්සෙල් පාවිච්චි කරනවා නම් මේ ෂෝට්කට්ස් පහ දැනගෙන ඉන්නම ඕනේ!"
+  },
+  {
+   "type": "copy",
+   "sec": 9,
+   "key": "C",
+   "label": "COPY",
+   "text": "පළවෙනි එක, Ctrl සහ C. තෝරාගත් දත්ත ඉක්මනින් Copy කරගන්න පුළුවන්.",
+   "say": "පළවෙනි එක, කන්ට්‍රෝල් සහ සී. තෝරාගත් දත්ත ඉක්මනින් කොපි කරගන්න පුළුවන්."
+  },
+  {
+   "type": "paste",
+   "sec": 8,
+   "key": "V",
+   "label": "PASTE",
+   "text": "දෙවෙනි එක, Ctrl සහ V. Copy කරගත් දත්ත වෙනත් තැනකට Paste කරන්න.",
+   "say": "දෙවෙනි එක, කන්ට්‍රෝල් සහ වී. කොපි කරගත් දත්ත වෙනත් තැනකට පේස්ට් කරන්න."
+  },
+  {
+   "type": "undo",
+   "sec": 8,
+   "key": "Z",
+   "label": "UNDO",
+   "text": "වැරදි දෙයක් වුණාද? Ctrl සහ Z ඔබලා කලින් තත්ත්වයට යන්න.",
+   "say": "වැරදි දෙයක් වුණාද? කන්ට්‍රෝල් සහ ඉසෙඩ් ඔබලා කලින් තත්ත්වයට යන්න."
+  },
+  {
+   "type": "save",
+   "sec": 8,
+   "key": "S",
+   "label": "SAVE",
+   "text": "වැඩ අමතක වෙන්න කලින් Save කරගන්න. ඒකට Ctrl සහ S පාවිච්චි කරන්න.",
+   "say": "වැඩ අමතක වෙන්න කලින් සේව් කරගන්න. ඒකට කන්ට්‍රෝල් සහ එස් පාවිච්චි කරන්න."
+  },
+  {
+   "type": "find",
+   "sec": 9,
+   "key": "F",
+   "label": "FIND",
+   "text": "ලොකු Excel file එකක යමක් හොයනවාද? Ctrl සහ F ඔබලා අවශ්‍ය වචනය Search කරන්න.",
+   "say": "ලොකු එක්සෙල් ෆයිල් එකක යමක් හොයනවාද? කන්ට්‍රෝල් සහ එෆ් ඔබලා අවශ්‍ය වචනය සර්ච් කරන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "text": "මේ Shortcuts පහ මතක තියාගන්න. ඔබේ වැඩ ගොඩක් පහසු වේවි!",
+   "say": "මේ ෂෝට්කට්ස් පහ මතක තියාගන්න. ඔබේ වැඩ ගොඩක් පහසු වේවි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!",
+   "say": "මේ වගේ තවත් ප්‍රයෝජනවත් අයිටී ටිප්ස් සඳහා බයිට් සයිස්ඩ් අයිටී සබ්ස්ක්‍රයිබ් කරන්න!"
+  }
  ]
 }
