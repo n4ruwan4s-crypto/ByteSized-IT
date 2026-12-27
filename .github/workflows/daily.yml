@@ -1,7 +1,5 @@
-name: Make daily video
+name: Make video
 on:
-  schedule:
-    - cron: '30 23 * * *'   # 05:00 Sri Lanka time, so the video is ready by 06:00
   workflow_dispatch:
     inputs:
       id: { description: 'Video number, e.g. 001 (empty = next unmade one)', required: false }
