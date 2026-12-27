@@ -30,7 +30,7 @@ jobs:
               gh release view "video-$n" >/dev/null 2>&1 || { id=$n; break; }
             done
           fi
-          if [ -z "$id" ]; then echo "::warning::No unmade scripts left. Add more to content/."; fi
+          if [ -z "$id" ]; then echo "::error::All topics are used. Add new scripts to content/."; exit 1; fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
       - name: Install tools
         if: steps.pick.outputs.id
