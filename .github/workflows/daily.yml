@@ -7,7 +7,7 @@ on:
       id: { description: 'Video number, e.g. 001 (empty = next unmade one)', required: false }
       voice:
         type: choice
-        options: [si-LK-ThiliniNeural, si-LK-SameeraNeural]
+        options: [Kore, Aoede, Puck, Charon, si-LK-ThiliniNeural, si-LK-SameeraNeural]
 permissions:
   contents: write
 jobs:
@@ -16,7 +16,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       WANT: ${{ inputs.id }}
-      VOICE: ${{ inputs.voice || 'si-LK-ThiliniNeural' }}
+      VOICE: ${{ inputs.voice }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
