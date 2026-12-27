@@ -46,7 +46,7 @@ jobs:
         env:
           ID: ${{ steps.pick.outputs.id }}
         run: |
-          files="out/$ID.mp4 out/$ID-thumbnail.png out/$ID-youtube.txt"
+          files="out/$ID.mp4 out/$ID-thumbnail.jpg out/$ID-youtube.txt"
           if gh release view "video-$ID" >/dev/null 2>&1; then
             gh release upload "video-$ID" $files --clobber
           else
