@@ -1,0 +1,56 @@
+name: Make daily video
+on:
+  schedule:
+    - cron: '30 23 * * *'   # 05:00 Sri Lanka time, so the video is ready by 06:00
+  workflow_dispatch:
+    inputs:
+      id: { description: 'Video number, e.g. 001 (empty = next unmade one)', required: false }
+      voice:
+        type: choice
+        options: [si-LK-ThiliniNeural, si-LK-SameeraNeural]
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WANT: ${{ inputs.id }}
+      VOICE: ${{ inputs.voice || 'si-LK-ThiliniNeural' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Pick a script
+        id: pick
+        run: |
+          id="$WANT"
+          if [ -z "$id" ]; then
+            for f in content/*.json; do
+              n=$(basename "$f" .json)
+              gh release view "video-$n" >/dev/null 2>&1 || { id=$n; break; }
+            done
+          fi
+          if [ -z "$id" ]; then echo "::warning::No unmade scripts left. Add more to content/."; fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Install tools
+        if: steps.pick.outputs.id
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --break-system-packages edge-tts==7.4.3
+          npm ci
+      - name: Render
+        if: steps.pick.outputs.id
+        run: node src/render.mjs "content/${{ steps.pick.outputs.id }}.json"
+      - name: Publish to Releases
+        if: steps.pick.outputs.id
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          files="out/$ID.mp4 out/$ID-thumbnail.png out/$ID-youtube.txt"
+          if gh release view "video-$ID" >/dev/null 2>&1; then
+            gh release upload "video-$ID" $files --clobber
+          else
+            title=$(node -p "require('./content/$ID.json').title")
+            gh release create "video-$ID" $files --title "$ID - $title" --notes-file "out/$ID-youtube.txt"
+          fi
