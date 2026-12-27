@@ -13,9 +13,9 @@ const NAVY='#101827',BLUE='#2563EB',YEL='#FACC15',WHITE='#fff',GREY='#F1F5F9',GR
 /* ---------- voice + timing ---------- */
 const decode=f=>{const b=execFileSync('ffmpeg',['-v','error','-i',f,'-f','f32le','-ac','1','-ar',String(SR),'-'],{maxBuffer:1<<28});return new Float32Array(b.buffer,b.byteOffset,b.length/4).slice()};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function gemini(say,file){
+async function gemini(say,file,model){
   for(let n=1;;n++){
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent',{method:'POST',
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',
       headers:{'x-goog-api-key':process.env.GEMINI_API_KEY||'','content-type':'application/json'},
       body:JSON.stringify({contents:[{role:'user',parts:[{text:say,speechMetadata:{style:'Friendly, clear Sri Lankan Sinhala tech teacher. Say English words with normal English pronunciation.'}}]}],
         generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})});
@@ -56,10 +56,14 @@ function split(all){
   return size.map((c,i)=>{const d=edges[i+1]-edges[i], exp=len*c/tot; if(d<exp*.4||d>exp*2.2)throw new Error('scene pauses did not match the script');
     return pcm.slice(Math.floor(edges[i]*SR),Math.floor(edges[i+1]*SR))});
 }
-let parts;
+let parts,used=voice;
 if(!silent&&!edge){
-  try{parts=split(await gemini(S.scenes.map(s=>s.text.replaceAll('Ctrl','Control')).join(' <long pause> '),`${out}/tmp/all.wav`))}
-  catch(e){console.log('::warning::Gemini voice not used, switched to the free Thilini voice. Reason: '+e.message.replace(/\s+/g,' ').slice(0,200));voice='si-LK-ThiliniNeural';edge=true}
+  const say=S.scenes.map(s=>s.text.replaceAll('Ctrl','Control')).join(' <long pause> ');
+  for(const model of ['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts']){
+    try{parts=split(await gemini(say,`${out}/tmp/all.wav`,model));used=`${voice} (${model})`;break}
+    catch(e){console.log(`::warning::${model} failed: ${e.message.replace(/\s+/g,' ').slice(0,200)}`)}
+  }
+  if(!parts){console.log('::warning::Using the free Thilini voice instead of Gemini.');voice=used='si-LK-ThiliniNeural';edge=true}
 }
 let T=0;
 for(const [i,s] of S.scenes.entries()){
@@ -259,7 +263,7 @@ thumb();
 fs.writeFileSync(`${out}/${S.id}-youtube.txt`,`TITLE\n${S.title}\n\nDESCRIPTION\n${S.description}\n`);
 if(fr){for(const v of fr.split('=')[1].split(',')){draw(+v);fs.writeFileSync(`${out}/tmp/f${v}.png`,cv.toBuffer('image/png'))}process.exit()}
 audio();
-if(!silent)fs.appendFileSync(`${out}/${S.id}-youtube.txt`,`\nVOICE USED (do not copy to YouTube): ${voice}\n`);
+if(!silent)fs.appendFileSync(`${out}/${S.id}-youtube.txt`,`\nVOICE USED (do not copy to YouTube): ${used}\n`);
 const name=`${out}/${S.id}${silent?'-preview':''}.mp4`;
 const ff=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',String(FPS),'-i','-','-f','f32le','-ar',String(SR),'-ac','1','-i',`${out}/tmp/mix.f32`,'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k',...(silent?[]:['-af','loudnorm=I=-14:TP=-1.5','-ar','48000']),'-movflags','+faststart','-shortest',name],{stdio:['pipe','inherit','inherit']});
 for(let f=0;f<Math.floor(T*FPS);f++){draw(f/FPS);const d=x.getImageData(0,0,W,H).data;if(!ff.stdin.write(Buffer.from(d.buffer)))await new Promise(r=>ff.stdin.once('drain',r))}
