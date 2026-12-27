@@ -4,25 +4,58 @@ import fs from 'fs'; import {spawn,execFileSync} from 'child_process';
 const reg=(p,w,n)=>GlobalFonts.registerFromPath(`node_modules/@fontsource/${p}/files/${p}-${w}-800-normal.woff2`,n);
 reg('inter','latin','IN'); reg('noto-sans-sinhala','sinhala','SI');
 const args=process.argv.slice(2), silent=args.includes('--silent');
-const S=JSON.parse(fs.readFileSync(args[0])); const voice=process.env.VOICE||'si-LK-ThiliniNeural';
+const S=JSON.parse(fs.readFileSync(args[0])); const voice=process.env.VOICE||(process.env.GEMINI_API_KEY?'Kore':'si-LK-ThiliniNeural');
+const edge=voice.startsWith('si-LK');
 const W=1080,H=1920,FPS=30,SR=44100,out='out'; fs.mkdirSync(out+'/tmp',{recursive:true});
 const NAVY='#101827',BLUE='#2563EB',YEL='#FACC15',WHITE='#fff',GREY='#F1F5F9',GREEN='#1D7A45';
 
 /* ---------- voice + timing ---------- */
 const decode=f=>{const b=execFileSync('ffmpeg',['-v','error','-i',f,'-f','f32le','-ac','1','-ar',String(SR),'-'],{maxBuffer:1<<28});return new Float32Array(b.buffer,b.byteOffset,b.length/4).slice()};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function gemini(say,file){
+  for(let n=1;;n++){
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent',{method:'POST',
+      headers:{'x-goog-api-key':process.env.GEMINI_API_KEY||'','content-type':'application/json'},
+      body:JSON.stringify({contents:[{role:'user',parts:[{text:say,speechMetadata:{style:'Friendly, clear Sri Lankan Sinhala tech teacher. Say English words with normal English pronunciation.'}}]}],
+        generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})});
+    if(r.ok){const d=(await r.json()).candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      if(d){const b=Buffer.from(d.data,'base64');fs.writeFileSync(file,b);
+        if(b.subarray(0,4).toString()==='RIFF')return decode(file);
+        const raw=execFileSync('ffmpeg',['-v','error','-f','s16le','-ar','24000','-ac','1','-i',file,'-f','wav','-'],{maxBuffer:1<<28});fs.writeFileSync(file,raw);return decode(file)}}
+    const msg=r.ok?'no audio returned':`${r.status} ${(await r.text()).slice(0,300)}`;
+    if(n==6||[400,401,403,404].includes(r.status))throw new Error('Gemini voice failed: '+msg);
+    console.log('Gemini retry',n,msg);await sleep(35000);
+  }
+}
+// cut the silence before and after the speech, and note where the pauses are
+function analyse(pcm){
+  const step=Math.floor(SR*.02),loud=[];
+  for(let i=0;i<pcm.length;i+=step){let e=0;for(let k=i;k<i+step&&k<pcm.length;k++)e+=pcm[k]**2;loud.push(Math.sqrt(e/step))}
+  const th=Math.max(...loud)*.04, first=loud.findIndex(v=>v>th), last=loud.findLastIndex(v=>v>th);
+  const pauses=[];let q=-1;
+  for(let i=first;i<=last;i++){if(loud[i]<=th){if(q<0)q=i}else{if(q>=0&&(i-q)*.02>=.16)pauses.push({end:(i-first)*.02,len:(i-q)*.02});q=-1}}
+  return {pcm:pcm.slice(first*step,(last+1)*step),pauses};
+}
 let T=0;
 for(const [i,s] of S.scenes.entries()){
+  let pauses=[];
   if(!silent){
-    const f=`${out}/tmp/v${i}.mp3`, say=(s.say||s.text).replaceAll('Ctrl','Control');
-    for(let n=1;;n++){try{execFileSync('edge-tts',['--voice',voice,'--rate=+4%','--text',say,'--write-media',f],{timeout:60000});break}catch(e){if(n==3)throw e}}
-    s.pcm=decode(f); s.dur=Math.max(3.5,s.pcm.length/SR+0.3); s.speak=s.pcm.length/SR-0.5;
-  } else { s.dur=s.sec; s.speak=s.sec-0.8; }
+    if(edge){
+      const f=`${out}/tmp/v${i}.mp3`, say=(s.say||s.text).replaceAll('Ctrl','Control');
+      for(let n=1;;n++){try{execFileSync('edge-tts',['--voice',voice,'--rate=+4%','--text',say,'--write-media',f],{timeout:60000});break}catch(e){if(n==3)throw e}}
+      s.pcm=decode(f);
+    } else s.pcm=await gemini(s.text.replaceAll('Ctrl','Control'),`${out}/tmp/v${i}.wav`);
+    ({pcm:s.pcm,pauses}=analyse(s.pcm)); s.speak=s.pcm.length/SR; s.dur=Math.max(3.5,s.speak+.35);
+  } else { s.dur=s.sec; s.speak=s.sec-.8; }
   s.at=T; T+=s.dur;
-  // caption chunks of up to ~22 characters, timed by their length
+  // caption chunks of up to ~22 characters, timed by length and snapped to real pauses
   const ch=[]; let cur='';
-  for(const w of s.text.split(' ')){ if(cur&&(cur+' '+w).length>22){ch.push(cur);cur=w}else cur=cur?cur+' '+w:w; if(/[.?!]$/.test(w)){ch.push(cur);cur=''} }
+  for(const w of s.text.split(' ')){ if(cur&&(cur+' '+w).length>22){ch.push(cur);cur=w}else cur=cur?cur+' '+w:w; if(/[,.?!]$/.test(w)){ch.push(cur);cur=''} }
   if(cur)ch.push(cur);
-  const tot=ch.join('').length; let a=0.1; s.caps=ch.map(c=>{const o={c,a};a+=s.speak*c.length/tot;return o});
+  const tot=ch.join('').length; let n=0;
+  s.caps=ch.map((c,k)=>{let a=s.speak*n/tot; n+=c.length;
+    if(k){const near=pauses.filter(p=>Math.abs(p.end-a)<(/[,.?!]$/.test(ch[k-1])?1:.35)).sort((p,q)=>Math.abs(p.end-a)-Math.abs(q.end-a))[0];if(near)a=near.end}
+    return {c,a:.05+a}});
 }
 
 /* ---------- helpers ---------- */
