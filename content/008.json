@@ -2,7 +2,7 @@
  "id": "008",
  "title": "PDF එකක් Word වලට හරවන්නේ මෙහෙමයි! 📄",
  "thumb": [
-  "PDF → WORD",
+  "PDF to WORD",
   "Word එකෙන්ම කරමු"
  ],
  "thumbBoxes": [
@@ -12,7 +12,7 @@
    320
   ],
   [
-   "vs",
+   "to",
    600,
    100
   ],
@@ -27,7 +27,7 @@
   {
    "type": "hook",
    "sec": 5,
-   "title": "PDF → WORD",
+   "title": "PDF to WORD",
    "sub": "Word එකෙන්ම කරමු",
    "text": "PDF එකක් edit කරන්න ඕනද? Word එකෙන්ම පුළුවන්!"
   },
