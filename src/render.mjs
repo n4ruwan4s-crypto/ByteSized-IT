@@ -264,6 +264,7 @@ fs.writeFileSync(`${out}/${S.id}-youtube.txt`,`TITLE\n${S.title}\n\nDESCRIPTION\
 if(fr){for(const v of fr.split('=')[1].split(',')){draw(+v);fs.writeFileSync(`${out}/tmp/f${v}.png`,cv.toBuffer('image/png'))}process.exit()}
 audio();
 if(!silent)fs.appendFileSync(`${out}/${S.id}-youtube.txt`,`\nVOICE USED (do not copy to YouTube): ${used}\n`);
+fs.appendFileSync(`${out}/${S.id}-youtube.txt`,`\nCHECK BEFORE UPLOADING\n${S.scenes.map(c=>'- '+[...(c.keys?[c.keys.join(' + ')]:[]),...(c.lines||[]),c.text].join(' | ')).join('\n')}\n`);
 const name=`${out}/${S.id}${silent?'-preview':''}.mp4`;
 const ff=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',String(FPS),'-i','-','-f','f32le','-ar',String(SR),'-ac','1','-i',`${out}/tmp/mix.f32`,'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k',...(silent?[]:['-af','loudnorm=I=-14:TP=-1.5','-ar','48000']),'-movflags','+faststart','-shortest',name],{stdio:['pipe','inherit','inherit']});
 for(let f=0;f<Math.floor(T*FPS);f++){draw(f/FPS);const d=x.getImageData(0,0,W,H).data;if(!ff.stdin.write(Buffer.from(d.buffer)))await new Promise(r=>ff.stdin.once('drain',r))}
