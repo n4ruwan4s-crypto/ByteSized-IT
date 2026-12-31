@@ -1,0 +1,118 @@
+{
+ "id": "011",
+ "title": "වැඩ ලේසි කරන Google Chrome Tricks 4ක් 🌐",
+ "thumb": [
+  "Chrome Tricks",
+  "ඔයාගේ වැඩ ඉක්මන් කරගන්න"
+ ],
+ "thumbBoxes": [
+  [
+   "Chrome",
+   330,
+   320
+  ],
+  [
+   "+",
+   600,
+   80
+  ],
+  [
+   "Tips",
+   860,
+   320
+  ]
+ ],
+ "description": "වැඩ ලේසි කරන Google Chrome Tricks 4ක් 🌐\n\n✅ Reopen Tab - Ctrl + Shift + T\n✅ Search Tab - Ctrl + Shift + A\n✅ Group Tabs - Add tab to new group\n✅ Mute Site - Right click Mute site\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #ChromeTips #TechTips #Productivity #GoogleChrome #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "Chrome Tricks",
+   "sub": "ඔයාගේ වැඩ ඉක්මන් කරගන්න",
+   "text": "හැමදාම Chrome පාවිච්චි කරද්දි ඔයාගේ කාලය ඉතුරු කරන සුපිරි Tricks ටිකක් මෙන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Closed Tab",
+   "head": "Google Chrome",
+   "lines": [
+    "Ctrl + Shift + T ඔබන්න",
+    "වැහුණු Tab එක ආපහු ගන්න"
+   ],
+   "keys": [
+    "Ctrl",
+    "Shift",
+    "T"
+   ],
+   "text": "වැරදිලා close වුණු tab එකක් ආපහු ගන්න Ctrl, Shift එක්ක T ඔබන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Search Tabs",
+   "head": "Google Chrome",
+   "lines": [
+    "Ctrl + Shift + A ඔබන්න",
+    "ඕනෑම Tab එකක් Search කරන්න"
+   ],
+   "keys": [
+    "Ctrl",
+    "Shift",
+    "A"
+   ],
+   "text": "Tabs ගොඩක් ඇරලා තියෙද්දි ඕන එක ඉක්මනින් හොයාගන්න Ctrl, Shift, A ඔබලා search කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Organize Tabs",
+   "head": "Google Chrome",
+   "lines": [
+    "Tab එක Right Click කරන්න",
+    "Add tab to new group තෝරන්න",
+    "නමක් සහ පාටක් දෙන්න"
+   ],
+   "text": "Tab එකක් උඩ Right click කරලා Add tab to new group දුන්නම tabs පිළිවෙළකට තියාගන්න පුළුවන්."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Mute Audio",
+   "head": "Google Chrome",
+   "lines": [
+    "Tab එක Right Click කරන්න",
+    "Mute site තෝරන්න"
+   ],
+   "text": "සද්ද ඇහෙන Tab එකක් නිශ්ශබ්ද කරන්න Tab එක උඩ Right click කරලා Mute site තෝරන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "Reopen Tab",
+     "Ctrl + Shift + T"
+    ],
+    [
+     "Search Tab",
+     "Ctrl + Shift + A"
+    ],
+    [
+     "Group Tabs",
+     "Add tab to new group"
+    ],
+    [
+     "Mute Site",
+     "Right click Mute site"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}
