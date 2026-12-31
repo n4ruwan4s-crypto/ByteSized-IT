@@ -2,12 +2,14 @@ name: Make video
 on:
   workflow_dispatch:
     inputs:
-      id: { description: 'Video number, e.g. 001 (empty = next unmade one)', required: false }
+      id: { description: 'Video number, e.g. 001 (empty = a new topic)', required: false }
       voice:
         type: choice
         options: [Kore, Aoede, Puck, Charon, si-LK-ThiliniNeural, si-LK-SameeraNeural]
 permissions:
   contents: write
+concurrency:
+  group: make-video
 jobs:
   video:
     runs-on: ubuntu-24.04
@@ -30,7 +32,15 @@ jobs:
               gh release view "video-$n" >/dev/null 2>&1 || { id=$n; break; }
             done
           fi
-          if [ -z "$id" ]; then echo "::error::All topics are used. Add new scripts to content/."; exit 1; fi
+          if [ -z "$id" ]; then
+            id=$(node src/newtopic.mjs)
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "content/$id.json"
+            git commit -qm "New topic $id"
+            git pull -q --rebase
+            git push -q
+          fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
       - name: Install tools
         if: steps.pick.outputs.id
