@@ -1,0 +1,96 @@
+{
+ "id": "012",
+ "title": "Word වල වැඩ ලේසි කරන රහස් Tricks 3ක් 📄",
+ "thumb": [
+  "Word Tricks",
+  "වැඩ ඉක්මන් කරන සුපිරි ක්‍රම"
+ ],
+ "thumbBoxes": [
+  [
+   "MS Word",
+   330,
+   320
+  ],
+  [
+   "+",
+   600,
+   80
+  ],
+  [
+   "Tricks",
+   860,
+   320
+  ]
+ ],
+ "description": "Word වල වැඩ ලේසි කරන රහස් Tricks 3ක් 📄\n\n✅ =rand() - Sample Text ගන්න\n✅ Shift + F3 - Case මාරු කරන්න\n✅ --- + Enter - Line එකක් දාන්න\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #WordTips #OfficeTricks #TechSinhala #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "Word Tricks",
+   "sub": "වැඩ ඉක්මන් කරන සුපිරි ක්‍රම",
+   "text": "Word වල වැඩ කරද්දි කාලය ඉතුරු කරන මේ සුපිරි Tricks 3 අනිවාර්යයෙන්ම දැනගන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Sample Text Generator",
+   "head": "Microsoft Word Document",
+   "lines": [
+    "Type =rand(2,3)",
+    "Press Enter"
+   ],
+   "text": "Sample text එකක් දාගන්න ඕනෙ නම්, =rand ගහලා Enter කරන්න, text එක auto හැදෙනවා."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Change Letter Case",
+   "head": "Text Capitalization",
+   "lines": [
+    "Select the text",
+    "Press Shift + F3"
+   ],
+   "keys": [
+    "Shift",
+    "F3"
+   ],
+   "text": "Type කරපු text එකක් capital හෝ simple කරගන්න, text එක select කරලා Shift එක්ක F3 ඔබන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Quick Horizontal Line",
+   "head": "Insert Border Line",
+   "lines": [
+    "Type --- three times",
+    "Press Enter"
+   ],
+   "text": "Document එකට line එකක් දාන්න, Dash තුනක් type කරලා Enter කරන්න, ලස්සන line එකක් හැදෙනවා."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "=rand()",
+     "Sample Text ගන්න"
+    ],
+    [
+     "Shift + F3",
+     "Case මාරු කරන්න"
+    ],
+    [
+     "--- + Enter",
+     "Line එකක් දාන්න"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}
