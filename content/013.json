@@ -1,0 +1,100 @@
+{
+ "id": "013",
+ "title": "Google Docs වල වැඩ ලේසි කරන සුපිරි Tricks 3ක් 📝",
+ "thumb": [
+  "Google Docs Tricks",
+  "වැඩ ඉක්මන් කරගන්න ක්‍රම"
+ ],
+ "thumbBoxes": [
+  [
+   "Google",
+   330,
+   320
+  ],
+  [
+   "+",
+   600,
+   80
+  ],
+  [
+   "Docs",
+   860,
+   320
+  ]
+ ],
+ "description": "Google Docs වල වැඩ ලේසි කරන සුපිරි Tricks 3ක් 📝\n\n✅ Voice Type - සිංහලෙන් Type කරන්න\n✅ Translate - භාෂාව මාරු කරන්න\n✅ Compare - වෙනස්කම් බලන්න\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #GoogleDocs #SinhalaTech #ByteSizedIT #StudyTips #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "Google Docs Tricks",
+   "sub": "වැඩ ඉක්මන් කරගන්න ක්‍රම",
+   "text": "Google Docs වලින් ඔයාගේ Assignment සහ Office වැඩ ඉක්මන් කරන සුපිරි Tricks 3ක් මෙන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Sinhala Voice Typing",
+   "head": "Google Docs",
+   "lines": [
+    "Tools > Voice typing",
+    "Language එක Sinhala තෝරන්න",
+    "Mic icon එක Click කරන්න"
+   ],
+   "keys": [
+    "Ctrl",
+    "Shift",
+    "S"
+   ],
+   "text": "Type කරන්නේ නැතුව සිංහලෙන් කතා කරලා Google Docs වල ලේසියෙන්ම Type කරගන්න පුළුවන්."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Document Translate",
+   "head": "Google Docs",
+   "lines": [
+    "Tools > Translate document",
+    "Language එක තෝරන්න",
+    "Translate Click කරන්න"
+   ],
+   "text": "මුළු Document එකම වෙනත් භාෂාවකට තත්පර ගණනින් Translate කරගන්න Tools වල Translate document දෙන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Compare Documents",
+   "head": "Google Docs",
+   "lines": [
+    "Tools > Compare documents",
+    "Second document එක තෝරන්න",
+    "Compare Click කරන්න"
+   ],
+   "text": "Document දෙකක වෙනස්කම් ලේසියෙන්ම හොයාගන්න Tools වල තියෙන Compare documents පාවිච්චි කරන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "Voice Type",
+     "සිංහලෙන් Type කරන්න"
+    ],
+    [
+     "Translate",
+     "භාෂාව මාරු කරන්න"
+    ],
+    [
+     "Compare",
+     "වෙනස්කම් බලන්න"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}
