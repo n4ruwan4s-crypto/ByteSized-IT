@@ -1,0 +1,96 @@
+{
+ "id": "014",
+ "title": "Google Drive වැඩ ලේසි කරන සුපිරි Tricks 3ක් 📁",
+ "thumb": [
+  "Drive Tricks",
+  "Google Drive රහස් 3ක්"
+ ],
+ "thumbBoxes": [
+  [
+   "Google",
+   330,
+   320
+  ],
+  [
+   "+",
+   600,
+   80
+  ],
+  [
+   "Drive",
+   860,
+   320
+  ]
+ ],
+ "description": "Google Drive වැඩ ලේසි කරන සුපිරි Tricks 3ක් 📁\n\n✅ doc.new - අලුත් Docs ඉක්මනින්\n✅ Versions - Link එක මාරු නොවී\n✅ Filters - Files පහසුවෙන් හොයන්න\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #GoogleDrive #TechTipsSinhala #ProductivityTips #GoogleDriveTips #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "Drive Tricks",
+   "sub": "Google Drive රහස් 3ක්",
+   "text": "Google Drive පාවිච්චි කරද්දි ඔයාගේ කාලය ඉතුරු කරන මේ Tricks 3 දැනගන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Instant New File",
+   "head": "Browser Address Bar",
+   "lines": [
+    "Type doc.new or sheet.new",
+    "Press Enter"
+   ],
+   "keys": [
+    "Enter"
+   ],
+   "text": "Browser එකේ doc.new කියලා type කරලා Enter කළාම කෙලින්ම අලුත් Google Doc එකක් open වෙනවා."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Manage Versions",
+   "head": "Google Drive File",
+   "lines": [
+    "Right-click uploaded file",
+    "File information",
+    "Click Manage versions"
+   ],
+   "text": "Link එක වෙනස් නොකර file එක update කරන්න, Manage versions ගිහින් අලුත් file එක upload කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Search Filters",
+   "head": "Google Drive Search Bar",
+   "lines": [
+    "Click Search options icon",
+    "Filter by Type and Owner"
+   ],
+   "text": "Search options icon එක click කරලා Type සහ Owner තෝරලා ඕනම file එකක් තත්පරෙන් හොයාගන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "doc.new",
+     "අලුත් Docs ඉක්මනින්"
+    ],
+    [
+     "Versions",
+     "Link එක මාරු නොවී"
+    ],
+    [
+     "Filters",
+     "Files පහසුවෙන් හොයන්න"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}
