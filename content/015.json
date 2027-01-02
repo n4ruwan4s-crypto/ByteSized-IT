@@ -1,0 +1,96 @@
+{
+ "id": "015",
+ "title": "Outlook වල Auto Reply දාන්නේ මෙහෙමයි! ✉️",
+ "thumb": [
+  "Auto Reply Setup",
+  "Office එකෙන් බැහැරව ඉන්න විට"
+ ],
+ "thumbBoxes": [
+  [
+   "Outlook",
+   330,
+   320
+  ],
+  [
+   "+",
+   600,
+   80
+  ],
+  [
+   "Reply",
+   860,
+   320
+  ]
+ ],
+ "description": "Outlook වල Auto Reply දාන්නේ මෙහෙමයි! ✉️\n\n✅ File - File menu එකට යන්න\n✅ Replies - Automatic Replies දෙන්න\n✅ Time - කාලය සෙට් කරන්න\n✅ Save - Message එක ලියා OK\n\nමේ වගේ තවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!\n\nSmall IT Tips. Big Productivity. 🚀\n\n#ByteSizedIT #OutlookTips #Office365 #SinhalaTech #TechTips #SinhalaTutorials #ITTips #Shorts",
+ "scenes": [
+  {
+   "type": "hook",
+   "sec": 5,
+   "title": "Auto Reply Setup",
+   "sub": "Office එකෙන් බැහැරව ඉන්න විට",
+   "text": "ඔයා නිවාඩු වෙලාවට Outlook එකෙන් auto reply එකක් දාගන්නේ කොහොමද කියලා බලමු."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Step 1",
+   "head": "File Menu",
+   "lines": [
+    "Outlook වල File click කරන්න",
+    "Automatic Replies තෝරන්න"
+   ],
+   "text": "මුලින්ම Outlook වල File menu එකට ගිහින් Automatic Replies option එක click කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Step 2",
+   "head": "Schedule Time",
+   "lines": [
+    "Send automatic replies දෙන්න",
+    "Time range එක tick කරන්න"
+   ],
+   "text": "දැන් Send automatic replies select කරලා ඔයා නිවාඩු ඉන්න දවස් සහ වෙලාව සෙට් කරන්න."
+  },
+  {
+   "type": "tip",
+   "sec": 8,
+   "badge": "Step 3",
+   "head": "Reply Message",
+   "lines": [
+    "Reply message එක ලියන්න",
+    "OK click කර save කරන්න"
+   ],
+   "text": "ඊළඟට ඔයාගේ auto reply message එක type කරලා පහළ තියෙන OK button එක click කරන්න."
+  },
+  {
+   "type": "recap",
+   "sec": 7,
+   "items": [
+    [
+     "File",
+     "File menu එකට යන්න"
+    ],
+    [
+     "Replies",
+     "Automatic Replies දෙන්න"
+    ],
+    [
+     "Time",
+     "කාලය සෙට් කරන්න"
+    ],
+    [
+     "Save",
+     "Message එක ලියා OK"
+    ]
+   ],
+   "text": "මතක තියාගන්න. මේ දේවල් ඔබේ වැඩ පහසු කරයි!"
+  },
+  {
+   "type": "cta",
+   "sec": 5,
+   "text": "මේ වගේ තවත් ප්‍රයෝජනවත් IT Tips සඳහා ByteSized IT Subscribe කරන්න!"
+  }
+ ]
+}
